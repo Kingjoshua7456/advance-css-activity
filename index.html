@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCIS Online Store</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f9f9f9;
+      color: #1f1c1c;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    body.dark {
+      background-color: #121212;
+      color: #fffbfb;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    body.dark .header {
+      background-color: #1e1e1e;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .cart {
+      position: relative;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .cart-count {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: red;
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }
+    .toggle-theme {
+      margin-left: 1rem;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem;
+      background-color: #e0f7fa;
+    }
+    body.dark .hero {
+      background-color: #004d40;
+    }
+    .hero-title span {
+      color: #00796b;
+    }
+    .btn-primary {
+      margin-top: 1rem;
+      padding: 0.8rem 1.5rem;
+      background-color: #00796b;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .features {
+      padding: 2rem;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background-color: #fff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    body.dark .card {
+      background-color: #1e1e1e;
+      box-shadow: 0 2px 8px rgba(255,255,255,0.05);
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .card h3 {
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .price {
+      font-weight: bold;
+      margin-bottom: 1rem;
+      display: block;
+      font-size: 1.1rem;
+      color: #00796b;
+    }
+    .add-to-cart {
+      background-color: #ff5722;
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .add-to-cart:hover {
+      background-color: #e64a19;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <h1 class="logo">TECHPART</h1>
+  <div>
+    <span class="cart">🛒<span class="cart-count" id="cartCount">0</span></span>
+    <button class="toggle-theme" id="toggleTheme">🌙</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 class="hero-title">Welcome to <span>TECHPART Online Store</span></h1>
+  <p class="hero-desc">Find The latest And Responsive Gadget Today!!</p>
+  <button class="btn-primary">Shop Now</button>
+</section>
+
+<section class="features">
+  <h2 class="section-title">Our Products</h2>
+
+  <div class="grid">
+    <div class="card">
+      <img src="/product/keyboard/keyboard.jpg" alt="Flexbox T-Shirt"  width="150" height="150"
+      <h3>Gaming Keyboard</h3>
+      <p>Hot Swappable key Caps With Backlight .</p>
+      <span class="price">₱1500</span>
+      <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="/product/headphone/headphone.jpg" alt="headphone" width="180" height="150"
+      <h3>Gaming Headphone </h3>
+      <p>Start your Gaming experience With These Headphone.</p>
+      <span class="price">₱500</span>
+      <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="/product/laptop/laptop.jpg" alt="CSS Variables Notebook" width="180" height="150"
+      <h3>Lenovo Ideapad </h3>
+      <p>Good For Gaming And Editing or Coding.</p>
+      <span class="price">₱75000</span>
+      <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="/product/mouse/mouse.jpg" alt="mouse" width="180" height="150"
+      <h3>Wired Mouse </h3>
+      <p>Adjustable DPI With Silent Click Feature.</p>
+      <span class="price">₱2000</span>
+      <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  
+  document.getElementById("toggleTheme").onclick = function () {
+    document.body.classList.toggle("dark");
+  };
+
+ 
+  let cartCount = 0;
+  function addToCart() {
+    cartCount++;
+    document.getElementById("cartCount").textContent = cartCount;
+    alert("Added to cart!");
+  }
+</script>
+
+</body>
+</html>
